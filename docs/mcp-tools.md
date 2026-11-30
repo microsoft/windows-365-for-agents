@@ -36,12 +36,20 @@ Every Computer-Use session starts with `mcp_W365ComputerUse_StartSession` and sh
 
 Starts a W365 Computer Use session and returns a `sessionId`. Always call this tool first before any remote W365 operation. Pass the returned `sessionId` to every remote tool call and to `mcp_W365ComputerUse_EndSession` when done.
 
-No required parameters. Omit `sessionKind` unless a specific kind is required; it is not available in every environment. Omitting it starts the default session.
+No required parameters. Omit `sessionKind` unless a specific kind is required. Omitting it starts the default session.
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `sessionKind` | string | No | Default session | `local`: any user, no auxiliary authorization. `human`: human users; forwards the caller's `x-ms-authorization-auxiliary` header if supplied. `agentic`: agent users. `null` is rejected. |
+| `sessionKind` | string | No | Default session | Selects `local`, `human`, or `agentic`; see the distinctions below. `null` is rejected. |
 | `sessionProperties` | object | No | - | Optional properties, with or without `sessionKind`. The named properties below are validated and forwarded to W365; up to 10 other properties are passed through unchanged. |
+
+**Session kinds:**
+
+| Kind | Intended user | Authentication behavior |
+|------|---------------|-------------------------|
+| `local` | Either a human or an agent-user caller | The caller remains authenticated and owns the session. No auxiliary token is acquired or forwarded; supplying an auxiliary authorization header is rejected. |
+| `human` | A human user | Forwards the caller's `x-ms-authorization-auxiliary` header if supplied. Returns `awaitingHumanLogin` and a `connectivityUrl`; the human must open the URL and sign in before remote tools work. |
+| `agentic` | An agent user, rather than a human user | Uses the agent-user session flow rather than the interactive human sign-in flow. |
 
 **`sessionProperties`:**
 
