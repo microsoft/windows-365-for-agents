@@ -34,7 +34,7 @@ Every Computer-Use session starts with `mcp_W365ComputerUse_StartSession` and sh
 
 ### `mcp_W365ComputerUse_StartSession`
 
-Starts a W365 Computer Use session and returns a `sessionId`. Always call this tool first before any remote W365 operation. Pass the returned `sessionId` to every remote tool call and to `mcp_W365ComputerUse_EndSession` when done.
+Starts a Windows 365 Computer Use session, establishing a connection to a Cloud PC and allocating a Cloud PC resource. Returns the `sessionId` used to manage the session.
 
 No required parameters. Omit `sessionKind` unless a specific kind is required. Omitting it starts the default session.
 
@@ -59,7 +59,7 @@ No required parameters. Omit `sessionKind` unless a specific kind is required. O
 | `displayHeight` | integer | Optional display height in pixels; must be positive. |
 | `browserMode` | string | Optional browser mode: `chromium` or `legacy`. |
 | `mcpProtocolVersion` | string | `2.0` requests MCP v2 tools and `w365://` resources. `1.0` or omission uses the pool protocol. The response reports the resolved version as `mcpProtocolVersion`; missing response metadata defaults to `1.0`. |
-| `poolId` | string | Optional assigned pool ID, not an allocated `sessionId`. Requires an explicit `sessionKind` for v3 checkout. Queries only this pool for the caller, without listing pools or falling back to another pool. ATG determines whether a free session is available. Must contain a non-whitespace character and be at most 256 characters. |
+| `poolId` | string | Optional assigned pool ID, not an allocated `sessionId`. Queries only this pool for the caller, without listing pools or falling back to another pool. ATG determines whether a free session is available. Must contain a non-whitespace character and be at most 256 characters. |
 
 **Returns:** JSON including `sessionId` and a session link for [Computer-See](./screen-sharing.md). A `human` session returns `awaitingHumanLogin` with a `connectivityUrl` that the human must open to sign in promptly before remote tools work.
 
