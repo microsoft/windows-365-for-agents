@@ -17,5 +17,17 @@ publish-test/
 **/publish-out/
 **/publish-test/
 
-# Local GitHub Copilot CLI instructions (not for public consumption)
-.github/
+# Keep local AI instructions private; track only the lifecycle automation.
+.github/*
+!.github/scripts/
+.github/scripts/*
+!.github/scripts/ai-lifecycle-router.cjs
+!.github/scripts/ai-lifecycle-router.test.cjs
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/ai-lifecycle-router.yml
+!.github/workflows/ci.yml
+!.github/workflows/ai-issue-developer.md
+!.github/workflows/ai-issue-developer.lock.yml
+!.github/workflows/ai-pr-review.md
+!.github/workflows/ai-pr-review.lock.yml
