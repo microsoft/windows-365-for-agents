@@ -38,7 +38,11 @@ Starts a Windows 365 Computer Use session, establishing a connection to a Cloud 
 
 No required parameters.
 
+Optionally, set `mcpProtocolVersion` inside the `sessionProperties` object. `2.0` requests MCP v2 tools and `w365://` resources. `1.0` or omission uses the pool protocol.
+
 **Returns:** JSON including `sessionId` (and, on start, a screen-share URL for [Computer-See](./screen-sharing.md)).
+
+The response reports the resolved version as `mcpProtocolVersion`; missing response metadata defaults to `1.0`.
 
 ### `mcp_W365ComputerUse_GetSessionDetails`
 
