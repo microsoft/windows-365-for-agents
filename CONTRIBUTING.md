@@ -25,7 +25,23 @@ We welcome documentation improvements, code examples, and other enhancements. Pl
 4. **Test** your changes
 5. **Submit a pull request** with a clear description of what you changed and why
 
-### Documentation Contributions
+### AI-assisted issues and PRs
+
+After an administrator enables the [AI-supported development lifecycle](./docs/agentic-development.md),
+maintainers can apply `ai-ready` to opt an issue into clarification and implementation.
+The agent asks questions when needed and opens a non-draft PR when the issue is clear.
+Issue-author and maintainer comments, including edits, can update the same linked
+agent PR. Publication uses the Actions bot; a trusted follow-up job explicitly
+starts pinned-revision CI and advisory feedback after new commits.
+Human-authored PRs receive advisory feedback but are not automatically rewritten.
+Fork PR review requires maintainer opt-in with `ai-review`.
+AI feedback is an ordinary PR comment, not a formal approval or review.
+Inference uses an approved personal Copilot token; no publication GitHub App is needed.
+
+Human approval and merge remain required. Do not include credentials, customer
+data, or raw Cloud PC session links in issues, comments, or automation artifacts.
+
+## Documentation Contributions
 
 Documentation improvements are especially welcome. When contributing to docs:
 
