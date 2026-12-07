@@ -36,9 +36,31 @@ Every Computer-Use session starts with `mcp_W365ComputerUse_StartSession` and sh
 
 Starts a Windows 365 Computer Use session, establishing a connection to a Cloud PC and allocating a Cloud PC resource. Returns the `sessionId` used to manage the session.
 
-No required parameters.
+No required parameters. Omit `sessionKind` unless a specific kind is required. Omitting it starts the default session.
 
-**Returns:** JSON including `sessionId` (and, on start, a screen-share URL for [Computer-See](./screen-sharing.md)).
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `sessionKind` | string | No | Default session | Selects `local`, `human`, or `agentic`; see the distinctions below. `null` is rejected. |
+| `sessionProperties` | object | No | - | Optional properties, with or without `sessionKind`. The named properties below are validated and forwarded to W365; up to 10 other properties are passed through unchanged. |
+
+**Session kinds:**
+
+| Kind | Intended user | Authentication behavior |
+|------|---------------|-------------------------|
+| `local` | Either a human or an agent-user caller | The caller remains authenticated and owns the session. No auxiliary token is acquired or forwarded; supplying an auxiliary authorization header is rejected. |
+| `human` | A human user | Forwards the caller's `x-ms-authorization-auxiliary` header if supplied. Returns `awaitingHumanLogin` and a `connectivityUrl`; the human must open the URL and sign in before remote tools work. |
+| `agentic` | An agent user, rather than a human user | Uses the agent-user session flow rather than the interactive human sign-in flow. |
+
+**`sessionProperties`:**
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `displayWidth` | integer | Optional display width in pixels; must be positive. |
+| `displayHeight` | integer | Optional display height in pixels; must be positive. |
+| `browserMode` | string | Optional browser mode: `chromium` or `legacy`. |
+| `poolId` | string | Optional assigned pool ID, not an allocated `sessionId`. Queries only this pool for the caller, without listing pools or falling back to another pool. ATG determines whether a free session is available. Must contain a non-whitespace character and be at most 256 characters. |
+
+**Returns:** JSON including `sessionId` and a session link for [Computer-See](./screen-sharing.md). A `human` session returns `awaitingHumanLogin` with a `connectivityUrl` that the human must open to sign in promptly before remote tools work.
 
 ### `mcp_W365ComputerUse_GetSessionDetails`
 
