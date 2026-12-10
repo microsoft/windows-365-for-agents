@@ -1,0 +1,26 @@
+# Non-Official Azure Pipelines PR validation (PoC).
+# Runs build and unit tests only with zero production/EV2/deployment credentials.
+# For external/fork PRs, configure Azure Pipelines to require a team member's
+# `/azp run` comment and keep fork secrets disabled.
+
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest   # Replace with your approved 1ES Hosted / Non-Official pool
+
+steps:
+  - task: UseDotNet@2
+    displayName: Install .NET 10 SDK
+    inputs:
+      packageType: sdk
+      version: 10.x
+
+  - script: |
+      dotnet build W365A-Playground-Agent/W365APlaygroundAgent.sln --configuration Release
+      dotnet test W365A-Playground-Agent/tests/W365APlaygroundAgent.Tests.csproj --configuration Release
+    displayName: Build & Test W365A Playground Agent
