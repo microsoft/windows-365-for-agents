@@ -34,8 +34,12 @@ checkout: false
 network:
   allowed: [defaults]
 tools:
+  bash: false
+  cli-proxy: false
   github:
     toolsets: [repos, issues, pull_requests, actions]
+    lockdown: false
+    min-integrity: none
 jobs:
   preflight:
     runs-on: ubuntu-latest

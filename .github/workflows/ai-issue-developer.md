@@ -37,6 +37,8 @@ network:
 tools:
   github:
     toolsets: [repos, issues, pull_requests]
+    lockdown: false
+    min-integrity: none
   bash: ["rg:*", "cat:*", "ls:*", "git:log*", "git:show*"]
 jobs:
   preflight:
