@@ -22,9 +22,22 @@ namespace Microsoft.W365APlaygroundAgent.Agent;
 
 public class PlaygroundAgent : AgentApplication
 {
-    private const string AgentWelcomeMessage = "Hello! I can help you find information based on what I can access.";
-    private const string AgentHireMessage = "Thank you for hiring me! Looking forward to assisting you in your professional journey!";
+    private static readonly string[] AgentWelcomeMessages =
+    [
+        "Hi! What can I help you with today?",
+        "Hello! What would you like to work on together?",
+        "Hi there! How can I help?",
+    ];
+    private static readonly string[] AgentHireMessages =
+    [
+        "Thanks for adding me! I'm here whenever you need a hand.",
+        "Hi! Thanks for bringing me on board. What can I help you with?",
+        "Glad to be here! Let me know what you'd like to work on.",
+    ];
     private const string AgentFarewellMessage = "Thank you for your time, I enjoyed working with you.";
+
+    internal static string GetWelcomeMessage(Random random) => AgentWelcomeMessages[random.Next(AgentWelcomeMessages.Length)];
+    internal static string GetHireMessage(Random random) => AgentHireMessages[random.Next(AgentHireMessages.Length)];
 
     // System instructions sent to the model on every turn.
     //
@@ -304,7 +317,7 @@ public class PlaygroundAgent : AgentApplication
         {
             if (member.Id != turnContext.Activity.Recipient.Id)
             {
-                await turnContext.SendActivityAsync(AgentWelcomeMessage);
+                await turnContext.SendActivityAsync(GetWelcomeMessage(Random.Shared));
             }
         }
     }
@@ -323,7 +336,7 @@ public class PlaygroundAgent : AgentApplication
 
         if (turnContext.Activity.Action == InstallationUpdateActionTypes.Add)
         {
-            await turnContext.SendActivityAsync(MessageFactory.Text(AgentHireMessage), cancellationToken);
+            await turnContext.SendActivityAsync(MessageFactory.Text(GetHireMessage(Random.Shared)), cancellationToken);
         }
         else if (turnContext.Activity.Action == InstallationUpdateActionTypes.Remove)
         {

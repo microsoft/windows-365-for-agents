@@ -431,7 +431,7 @@ Full walkthrough with screenshots: [Create an agent instance](https://learn.micr
 |---|---|---|
 | Change system prompt / personality | `Agent/PlaygroundAgent.cs` | `AgentInstructionsTemplate` const |
 | Add an MCP server | `ToolingManifest.json` | `a365 develop add-mcp-servers <name>` |
-| Change welcome message | `Agent/PlaygroundAgent.cs` | `AgentWelcomeMessage` const |
+| Change welcome messages | `Agent/PlaygroundAgent.cs` | `AgentWelcomeMessages` and `AgentHireMessages` arrays |
 | Change LLM model/endpoint | `appsettings.json` | `AIServices:AzureOpenAI` section |
 | Enable transcript logging | `Program.cs` | Add `builder.Services.AddSingleton<IMiddleware[]>([new TranscriptLoggerMiddleware(new FileTranscriptLogger())]);` after `AddSingleton<ResponsesOrchestrator>()` |
 | Switch to OBO auth | `appsettings.json` | Set `AgentApplication:OboAuthHandlerName` to your OBO auth handler name (instead of, or alongside, `AgenticAuthHandlerName`) — the agent reads either key |
