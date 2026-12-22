@@ -25,6 +25,14 @@ We welcome documentation improvements, code examples, and other enhancements. Pl
 4. **Test** your changes
 5. **Submit a pull request** with a clear description of what you changed and why
 
+### AI-assisted issues and PRs
+
+This repository uses optional [AI-assisted workflows](./docs/agentic-development.md) when enabled:
+
+- **Issues:** Maintainers can add `ai-ready` for automated clarification (`ai-needs-info`) and handoff (`ai-ready-for-copilot`) before assigning `copilot`.
+- **PRs:** Non-draft same-repository PRs receive an advisory AI comment (fork PRs require a maintainer to add `ai-review`).
+- **Governance:** Human review and approval remain required; never post credentials, customer data, or raw Cloud PC session links.
+
 ### Documentation Contributions
 
 Documentation improvements are especially welcome. When contributing to docs:
