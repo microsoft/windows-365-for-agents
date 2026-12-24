@@ -362,3 +362,5 @@ W365A-Playground-Agent/
 See [CONTRIBUTING.md](../CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) at the repo root.
 
 Code in this sample folder is licensed under the [MIT License](LICENSE). Documentation across the rest of the repo is under [CC-BY-4.0](../LICENSE.md).
+
+<!-- ADO->GitHub PoC test -->
